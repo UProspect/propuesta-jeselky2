@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta de colaboración · UProspect × Jeselky</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#981C1F; --red-dark:#741417; --red-light:#B8393C; --rose:#F6E6E6;
+    --dark:#232321; --gray:#E7E7E3; --gray-2:#F4F4F1; --muted:#6B6B66; --white:#FFFFFF;
+    --ok:#2E7D4F; --ok-bg:#E5F4E4; --warn:#9A6400; --warn-bg:#F9EEDA;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Rubik',system-ui,sans-serif;background:var(--gray-2);color:var(--dark);line-height:1.55;font-size:16px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 clamp(24px,5vw,48px)}
+
+  /* Header */
+  header{background:var(--white);border-bottom:4px solid var(--red)}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;flex-wrap:wrap}
+  .logo{height:30px;width:auto;display:block}
+  .brand{font-weight:800;letter-spacing:.04em;font-size:22px;color:var(--dark)}
+  .brand span{color:var(--red)}
+  .meta{font-size:13px;color:var(--muted);text-align:right}
+  .hero{padding:36px 0 44px}
+  .eyebrow{display:inline-block;background:var(--rose);color:var(--red);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+  h1{font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:14px 0 12px;font-weight:800}
+  h1 em{font-style:normal;color:var(--red)}
+  .lead{font-size:18px;color:#3d3d3a;max-width:760px;margin:0}
+
+  /* Steps nav */
+  .steps{position:sticky;top:0;z-index:10;background:var(--gray-2);padding:16px 0 10px;border-bottom:1px solid var(--gray)}
+  .tablist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .tab{all:unset;cursor:pointer;background:var(--white);border:2px solid var(--gray);border-radius:var(--radius);padding:12px 14px;display:flex;gap:12px;align-items:center;transition:.15s}
+  .tab:hover{border-color:#cfcfc9}
+  .tab:focus-visible{outline:3px solid var(--red-light);outline-offset:2px}
+  .tab[aria-selected="true"]{border-color:var(--red);box-shadow:0 6px 18px rgba(152,28,31,.12)}
+  .num{flex:0 0 36px;height:36px;border-radius:50%;background:var(--gray);display:grid;place-items:center;font-weight:700;color:var(--dark)}
+  .tab[aria-selected="true"] .num{background:var(--red);color:var(--white)}
+  .tab-text{display:flex;flex-direction:column;min-width:0}
+  .tab-text small{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+  .tab-text strong{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tab .dot{margin-left:auto;width:10px;height:10px;border-radius:50%;background:var(--gray);flex:0 0 10px}
+  .dot.s-discusion{background:#E2A93B}.dot.s-acordado{background:var(--ok)}.dot.s-pendiente{background:var(--gray)}
+  .progress{height:4px;background:var(--gray);border-radius:4px;margin-top:12px;overflow:hidden}
+  .progress i{display:block;height:100%;background:var(--red);width:33.33%;transition:width .3s}
+
+  /* Panels */
+  main{padding:40px 0 56px}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .panel-head h2{font-size:clamp(24px,3vw,32px);margin:4px 0 6px;line-height:1.15}
+  .panel-head p{margin:0;color:#3d3d3a;max-width:640px}
+  .status{display:flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--gray);border-radius:999px;padding:6px 6px 6px 14px;font-size:13px;color:var(--muted)}
+  .status select{font:inherit;font-weight:600;color:var(--dark);border:none;background:var(--gray-2);border-radius:999px;padding:6px 10px;cursor:pointer}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--white);border-radius:var(--radius);padding:20px 22px;border:1px solid var(--gray)}
+  .card h3{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:10px}
+  .card h3 .ic{width:30px;height:30px;border-radius:8px;background:var(--rose);color:var(--red);display:grid;place-items:center;font-size:15px;font-weight:700}
+  .card p{margin:0 0 10px}
+  .card ul{margin:0;padding-left:20px}
+  .card li{margin:4px 0}
+  .card.accent{border-left:5px solid var(--red)}
+  .card.dark{background:var(--dark);color:var(--white);border-color:var(--dark)}
+  .card.dark p{color:#dcdcd7}
+  .section{margin-top:18px}
+  .label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--red);margin:26px 0 10px}
+
+  .split{display:flex;height:64px;border-radius:10px;overflow:hidden;gap:3px}
+  .seg{display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;padding:0 6px;min-width:0}
+  .seg b{font-size:20px;font-weight:800;line-height:1.1}
+  .seg span{font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .seg.s1{background:var(--dark)}.seg.s2{background:var(--red)}
+  .big{font-size:40px;font-weight:800;color:var(--red);line-height:1}
+  .big small{font-size:16px;color:var(--muted);font-weight:500}
+
+  table{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border:1px solid var(--gray);border-radius:var(--radius);overflow:hidden;font-size:15px}
+  th,td{text-align:left;padding:12px 14px;vertical-align:top;border-bottom:1px solid var(--gray)}
+  th{background:var(--dark);color:var(--white);font-weight:600;font-size:13px;letter-spacing:.03em}
+  tr:last-child td{border-bottom:none}
+  td:first-child{font-weight:600}
+  .tbd{display:inline-block;background:var(--warn-bg);color:var(--warn);font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .yes{display:inline-block;background:var(--ok-bg);color:var(--ok);font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
+
+  .q{list-style:none;padding:0;margin:0;counter-reset:q}
+  .q li{counter-increment:q;position:relative;padding:10px 12px 10px 46px;background:var(--white);border:1px solid var(--gray);border-radius:10px;margin-bottom:8px}
+  .q li::before{content:counter(q);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--rose);color:var(--red);font-weight:700;font-size:13px;display:grid;place-items:center}
+
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:f}
+  .flow div{position:relative;background:var(--white);border:1px solid var(--gray);padding:16px 16px 16px;border-radius:0}
+  .flow div:first-child{border-radius:var(--radius) 0 0 var(--radius)}
+  .flow div:last-child{border-radius:0 var(--radius) var(--radius) 0}
+  .flow div+div{border-left:none}
+  .flow b{display:block;font-size:12px;color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+  .flow span{font-size:14px;color:#3d3d3a}
+
+  .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .role{background:var(--white);border:1px solid var(--gray);border-radius:var(--radius);padding:16px}
+  .role.me{border:2px solid var(--red);background:linear-gradient(180deg,var(--rose),var(--white) 60%)}
+  .role b{display:block;font-size:15px;margin-bottom:4px}
+  .role small{display:block;color:var(--muted);font-size:13px}
+  .role .tag{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+
+  /* Notes */
+  .notes{margin-top:26px;background:var(--white);border:2px dashed #d6d6d0;border-radius:var(--radius);padding:18px 20px}
+  .notes-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .notes-head h3{margin:0;font-size:17px}
+  .saved{font-size:12px;color:var(--muted)}
+  .saved.on{color:var(--ok)}
+  textarea{width:100%;min-height:150px;resize:vertical;font:inherit;font-size:15px;color:var(--dark);border:1px solid var(--gray);border-radius:10px;padding:12px 14px;background:var(--gray-2);line-height:1.5}
+  textarea:focus{outline:2px solid var(--red-light);background:var(--white)}
+  .notes .tools{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+
+  .navbtns{display:flex;justify-content:space-between;margin-top:26px;gap:10px}
+  .btn{all:unset;cursor:pointer;font-weight:600;font-size:15px;padding:12px 20px;border-radius:999px;background:var(--white);border:2px solid var(--gray);transition:.15s;text-align:center}
+  .btn:hover{border-color:var(--dark)}
+  .btn:focus-visible{outline:3px solid var(--red-light);outline-offset:2px}
+  .btn.primary{background:var(--red);border-color:var(--red);color:var(--white)}
+  .btn.primary:hover{background:var(--red-dark);border-color:var(--red-dark)}
+  .btn[hidden]{display:none}
+  .btn.sm{font-size:13px;padding:8px 14px}
+
+  /* General notes + toolbar */
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  footer{padding:24px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+  footer b{color:var(--dark)}
+
+  @media (max-width:820px){
+    .grid,.grid-3,.roles{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr 1fr}
+    .flow div{border-radius:0!important;border-left:1px solid var(--gray)!important}
+    .tab-text small{display:none}
+    .tab{padding:10px}
+    .tab .dot{display:none}
+    .tab-text strong{font-size:13px;white-space:normal}
+    .meta{text-align:left}
+    table{font-size:14px}
+    th,td{padding:10px}
+  }
+  @media (max-width:520px){
+    .tablist{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr}
+  }
+  @media print{
+    .steps,.navbtns,.toolbar,.status select{display:none!important}
+    .panel{display:block!important;page-break-after:always}
+    body{background:#fff}
+    textarea{min-height:0;border:none;background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo" src="data:image/png;base64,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" alt="UProspect">
+      <div class="meta">Propuesta de colaboración · Diciembre 2026<br>Presentada por Keli, Fundadora de UProspect</div>
+    </div>
+    <div class="hero">
+      <span class="eyebrow">UProspect × Prestige Sports</span>
+      <h1>Propuesta para <em>Jeselky</em></h1>
+      <p class="lead">Tres pasos para trabajar juntos. Son ideas abiertas para discutir y escribir los acuerdos.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="steps" aria-label="Pasos de la propuesta">
+  <div class="wrap">
+    <div class="tablist" role="tablist">
+      <button class="tab" role="tab" id="tab-1" aria-controls="p-1" aria-selected="true" data-step="1">
+        <span class="num">1</span>
+        <span class="tab-text"><small>Paso 1 · Primero</small><strong>Eventos deportivos</strong></span>
+        <span class="dot" data-dot="1"></span>
+      </button>
+      <button class="tab" role="tab" id="tab-2" aria-controls="p-2" aria-selected="false" data-step="2" tabindex="-1">
+        <span class="num">2</span>
+        <span class="tab-text"><small>Paso 2</small><strong>Migración de Prestige Recruit</strong></span>
+        <span class="dot" data-dot="2"></span>
+      </button>
+      <button class="tab" role="tab" id="tab-3" aria-controls="p-3" aria-selected="false" data-step="3" tabindex="-1">
+        <span class="num">3</span>
+        <span class="tab-text"><small>Paso 3</small><strong>Participación en UProspect</strong></span>
+        <span class="dot" data-dot="3"></span>
+      </button>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ PASO 1 ============ -->
+  <section class="panel active" id="p-1" role="tabpanel" aria-labelledby="tab-1">
+    <div class="panel-head">
+      <div>
+        <span class="eyebrow">Paso 1 · Lo que hacemos primero</span>
+        <h2>Coordinador de Eventos Deportivos de UProspect</h2>
+        <p>Te unes al equipo de UProspect mediante un acuerdo de prestación de servicios para crear y operar los eventos de la marca: torneos, showcases, clínicas y evaluaciones.</p>
+      </div>
+      <label class="status">Estado
+        <select data-status="1">
+          <option value="pendiente">Pendiente</option>
+          <option value="discusion">En discusión</option>
+          <option value="acordado">Acordado</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid">
+      <div class="card accent">
+        <h3><span class="ic">%</span>Modelo de ganancias</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Reparto de la ganancia neta de cada evento</p>
+        <div class="split">
+          <div class="seg s1" style="flex:50"><b>50%</b><span>Jeselky</span></div>
+          <div class="seg s2" style="flex:50"><b>50%</b><span>UProspect</span></div>
+        </div>
+        <p style="margin:12px 0 0;font-size:14px">El 50/50 es la base. Sugiero que pueda variar según el evento: en cada uno definimos qué tareas y áreas cubre cada parte, y si se contratan terceros.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ic">◎</span>Tipos de eventos</h3>
+        <ul>
+          <li><b>Showcases</b> por disciplina, con reclutadores invitados</li>
+          <li><b>Torneos</b> y competencias UProspect</li>
+          <li><b>Clínicas</b> con coaches del Consejo Asesor</li>
+          <li><b>Evaluaciones / combines</b> físicas y técnicas</li>
+        </ul>
+        <p style="margin-top:10px;color:var(--muted);font-size:14px">Cada evento es distinto, así que los términos se pueden ajustar por evento con una hoja de acuerdo.</p>
+      </div>
+    </div>
+
+    <div class="label">¿Qué hace cada parte? (propuesta)</div>
+    <table>
+      <thead><tr><th style="width:28%">Área</th><th>Jeselky</th><th>UProspect</th></tr></thead>
+      <tbody>
+        <tr><td>Planificación y logística</td><td>Sede, calendario, formato de competencia, árbitros y personal</td><td>Apoyo en presupuesto y aprobación del plan</td></tr>
+        <tr><td>Relación con equipos y clubes</td><td>Convocatoria e invitación de equipos, clubes y escuelas</td><td>Invitación de atletas registrados en la plataforma</td></tr>
+        <tr><td>Registro y pagos</td><td>—</td><td>Registro de participantes y cobros a través de UProspect</td></tr>
+        <tr><td>Mercadeo y marca</td><td>Difusión en su red</td><td>Marca, diseño, redes sociales y campañas</td></tr>
+        <tr><td>Reclutadores y universidades</td><td>Contactos propios</td><td>Invitación de reclutadores con acceso a la plataforma</td></tr>
+        <tr><td>Contenido</td><td>—</td><td>Video, highlights y cobertura del evento</td></tr>
+        <tr><td>Operación el día del evento</td><td>Dirección del evento</td><td>Equipo de registro, contenido y atención a atletas</td></tr>
+        <tr><td>Patrocinios</td><td colspan="2">Responsabilidad compartida · <span class="tbd">Por definir</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="label">Si se contrata una compañía que corra el evento</div>
+    <div class="grid-3">
+      <div class="card"><h3><span class="ic">A</span>Como gasto</h3><p>Lo que se le pague a la compañía se cuenta como gasto del evento antes de repartir la ganancia.</p></div>
+      <div class="card"><h3><span class="ic">B</span>Con aprobación</h3><p>Cualquier contratación sobre un monto acordado requiere la aprobación de ambas partes.</p></div>
+      <div class="card"><h3><span class="ic">C</span>Por evento</h3><p>Si la compañía pide participación en ganancias, se negocia en la hoja de acuerdo de ese evento.</p></div>
+    </div>
+
+    <div class="label">Cómo funcionaría</div>
+    <div class="flow">
+      <div><b>1 · Hoja de evento</b><span>Presupuesto, roles, fechas y reparto de cada evento</span></div>
+      <div><b>2 · Aprobación</b><span>Ambas partes aprueban antes de comprometer gastos</span></div>
+      <div><b>3 · Ejecución</b><span>Operación del evento con la marca UProspect</span></div>
+      <div><b>4 · Cierre</b><span>Reporte de ingresos y gastos, y reparto de la ganancia</span></div>
+    </div>
+
+    <div class="card dark section">
+      <h3>Piloto: 1 a 2 eventos en los próximos 6 meses a año y medio</h3>
+      <p>Arrancamos con un piloto para probar cómo trabajamos juntos, y después formalizamos el acuerdo a largo plazo.</p>
+    </div>
+
+    <div class="label">Puntos para discutir</div>
+    <ol class="q">
+      <li>¿Confirmamos 50/50 sobre ganancia neta como base, ajustable en cada evento según las tareas que cubra cada parte?</li>
+      <li>¿Qué gastos cuentan como gastos del evento? (sede, árbitros, premios, seguro, personal, compañías contratadas)</li>
+      <li>¿Cuál es el monto máximo que una parte puede gastar sin aprobación de la otra?</li>
+      <li>¿Cuál sería el primer evento del piloto y en qué fecha?</li>
+    </ol>
+
+    <div class="notes">
+      <div class="notes-head"><h3>Notas</h3><span class="saved" data-saved="n1">Sin cambios</span></div>
+      <textarea data-note="n1" placeholder="Escribe aquí los acuerdos y comentarios..."></textarea>
+      <div class="tools"><button class="btn sm" data-dl>Descargar notas</button></div>
+    </div>
+
+    <div class="navbtns">
+      <span></span>
+      <button class="btn primary" data-go="2">Siguiente: Migración →</button>
+    </div>
+  </section>
+
+  <!-- ============ PASO 2 ============ -->
+  <section class="panel" id="p-2" role="tabpanel" aria-labelledby="tab-2">
+    <div class="panel-head">
+      <div>
+        <span class="eyebrow">Paso 2 · Abierto para discutir</span>
+        <h2>Migración de Prestige Recruit a UProspect</h2>
+        <p>Los atletas y contactos de Prestige Recruit pasan a UProspect, con beneficios para ellos y comisión para ti por los resultados que genere esa base.</p>
+      </div>
+      <label class="status">Estado
+        <select data-status="2">
+          <option value="pendiente">Pendiente</option>
+          <option value="discusion">En discusión</option>
+          <option value="acordado">Acordado</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="label">Cómo sería la transición</div>
+    <div class="flow">
+      <div><b>1 · Aviso</b><span>Comunicación a los atletas de Prestige Recruit sobre la integración</span></div>
+      <div><b>2 · Invitación</b><span>Cada atleta recibe su enlace para crear su perfil en UProspect</span></div>
+      <div><b>3 · Transición</b><span>Prestige Recruit redirige a UProspect durante un período</span></div>
+      <div><b>4 · Cierre</b><span>Prestige Recruit se desactiva</span></div>
+    </div>
+
+    <div class="label">Sugerencia de beneficios y comisiones</div>
+    <div class="grid">
+      <div class="card accent">
+        <h3><span class="ic">★</span>Para los atletas de Prestige</h3>
+        <ul>
+          <li>Perfil en UProspect libre de costo, como todos los atletas</li>
+          <li><b>Descuento especial</b> en servicios de UProspect (highlights, evaluaciones y más)</li>
+          <li>Acompañamiento en la transición de su perfil</li>
+        </ul>
+      </div>
+      <div class="card accent">
+        <h3><span class="ic">$</span>Para Jeselky</h3>
+        <ul>
+          <li><b>Comisión</b> por cada atleta que active su perfil en UProspect</li>
+          <li><b>Comisión</b> sobre los servicios que compren esos atletas</li>
+          <li><b>Comisión</b> por reclutadores universitarios que traigas y que compren un servicio o membresía</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="label">Tabla de términos (para completar juntos)</div>
+    <table>
+      <thead><tr><th style="width:34%">Concepto</th><th>Propuesta</th><th style="width:18%">Monto / %</th></tr></thead>
+      <tbody>
+        <tr><td>Descuento para atletas de Prestige</td><td>Sobre servicios pagados de UProspect</td><td><span class="tbd">Por definir</span></td></tr>
+        <tr><td>Comisión por perfil activado</td><td>Por cada atleta migrado que active su perfil</td><td><span class="tbd">Por definir</span></td></tr>
+        <tr><td>Comisión por servicios de atletas</td><td>Sobre compras de los atletas que vengan de Prestige</td><td><span class="tbd">Por definir</span></td></tr>
+        <tr><td>Comisión por reclutadores</td><td>Hoy el acceso para reclutadores universitarios es gratuito. Si eligen un servicio o membresía, recibes comisión</td><td><span class="tbd">Por definir</span></td></tr>
+        <tr><td>Duración de las comisiones</td><td>Período durante el cual aplican</td><td><span class="tbd">Por definir</span></td></tr>
+        <tr><td>Período de transición</td><td>Tiempo de redirección antes de desactivar Prestige Recruit</td><td><span class="tbd">Por definir</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="label">Temas abiertos</div>
+    <ol class="q">
+      <li>¿Qué pasa con los atletas que pagaron en Prestige Recruit? ¿Cómo se les cumple lo que se les ofreció?</li>
+      <li>Consentimiento: cada atleta (o su padre/madre si es menor) debe aceptar crear su perfil en UProspect.</li>
+      <li>¿Qué pasa con el código, el dominio y las redes de Prestige Recruit?</li>
+      <li>¿Cuántos atletas y reclutadores hay hoy en la base de Prestige Recruit?</li>
+    </ol>
+
+    <div class="notes">
+      <div class="notes-head"><h3>Notas</h3><span class="saved" data-saved="n2">Sin cambios</span></div>
+      <textarea data-note="n2" placeholder="Escribe aquí los acuerdos y comentarios..."></textarea>
+      <div class="tools"><button class="btn sm" data-dl>Descargar notas</button></div>
+    </div>
+
+    <div class="navbtns">
+      <button class="btn" data-go="1">← Eventos</button>
+      <button class="btn primary" data-go="3">Siguiente: Participación →</button>
+    </div>
+  </section>
+
+  <!-- ============ PASO 3 ============ -->
+  <section class="panel" id="p-3" role="tabpanel" aria-labelledby="tab-3">
+    <div class="panel-head">
+      <div>
+        <span class="eyebrow">Paso 3 · Participación</span>
+        <h2>Coach Fundador del Consejo Asesor UProspect</h2>
+        <p>La forma más viable de que tengas participación en la compañía es como Coach Fundador del Consejo Asesor UProspect: un grupo de coaches expertos, uno por disciplina, que asesoran, promueven la marca y conectan a más atletas con oportunidades.</p>
+      </div>
+      <label class="status">Estado
+        <select data-status="3">
+          <option value="pendiente">Pendiente</option>
+          <option value="discusion">En discusión</option>
+          <option value="acordado">Acordado</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="label">La estructura del Consejo</div>
+    <div class="roles">
+      <div class="role me"><b>Coach Fundador</b><small>Jeselky · Cubre una disciplina y ayuda a fundar el Consejo</small><span class="tag">Tu rol</span></div>
+      <div class="role"><b>Coach Asesor</b><small>Un coach líder por disciplina · Comisión y participación sujeta a metas</small></div>
+      <div class="role"><b>Coach Asociado</b><small>Red abierta de coaches · Solo comisión</small></div>
+    </div>
+
+    <div class="grid section">
+      <div class="card accent">
+        <h3><span class="ic">✓</span>Tu rol como Coach Fundador</h3>
+        <ul>
+          <li>Cubrir una disciplina como coach experto</li>
+          <li>Identificar y reclutar coaches para las disciplinas iniciales</li>
+          <li>Dar seguimiento a los Coaches Asesores</li>
+          <li>Apoyar las reuniones del Consejo y la cumbre anual</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="ic">◎</span>Disciplinas iniciales sugeridas</h3>
+        <p>Fútbol · Voleibol · Baloncesto · Béisbol · Softball · Natación</p>
+        <p style="color:var(--muted);font-size:14px;margin:0">Las otras disciplinas de la plataforma se abren cuando las primeras estén funcionando.</p>
+      </div>
+    </div>
+
+    <div class="label">Cómo se gana</div>
+    <div class="grid-3">
+      <div class="card"><h3><span class="ic">1</span>Metas</h3><p>Metas claras y medibles para el rol, como reclutar coaches y poner el Consejo en marcha.</p></div>
+      <div class="card"><h3><span class="ic">2</span>Vesting</h3><p>La participación en la compañía se gana poco a poco al cumplir las metas.</p></div>
+      <div class="card"><h3><span class="ic">3</span>Comisión</h3><p>Comisión por los resultados que generes. Depende de cada caso.</p></div>
+    </div>
+
+    <div class="card dark section">
+      <h3>Antes de dar participación</h3>
+      <p>UProspect necesita una reestructuración legal primero. Al iniciar firmaríamos una carta de intención, y los términos finales se definen con abogado.</p>
+    </div>
+
+    <div class="label">Puntos para discutir</div>
+    <ol class="q">
+      <li>¿Qué disciplina cubrirías como Coach Fundador?</li>
+      <li>¿Qué coaches de tu red podrían formar parte del Consejo?</li>
+      <li>¿Qué metas te parecen justas para ganar la participación?</li>
+    </ol>
+
+    <div class="notes">
+      <div class="notes-head"><h3>Notas</h3><span class="saved" data-saved="n3">Sin cambios</span></div>
+      <textarea data-note="n3" placeholder="Escribe aquí los acuerdos y comentarios..."></textarea>
+      <div class="tools"><button class="btn sm" data-dl>Descargar notas</button></div>
+    </div>
+
+    <div class="navbtns">
+      <button class="btn" data-go="2">← Migración</button>
+      <span></span>
+    </div>
+  </section>
+</main>
+
+
+<footer>
+  <b>UProspect</b> · Unlock your Potential · uprospectpr.com · hola@uprospectpr.com<br>
+  Documento de discusión. No constituye un contrato ni una oferta vinculante; los términos finales se formalizarán por escrito.
+</footer>
+
+<script>
+(function(){
+  var KEY = 'uprospect-jeselky-v1-';
+  var store = {
+    get: function(k){ try { return localStorage.getItem(KEY + k); } catch(e){ return null; } },
+    set: function(k,v){ try { localStorage.setItem(KEY + k, v); return true; } catch(e){ return false; } },
+    del: function(k){ try { localStorage.removeItem(KEY + k); } catch(e){} }
+  };
+
+  // ---- Tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var bar = document.getElementById('bar');
+
+  function show(step, focus){
+    step = String(step);
+    tabs.forEach(function(t){
+      var on = t.dataset.step === step;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if(on && focus) t.focus();
+    });
+    panels.forEach(function(p){ p.classList.toggle('active', p.id === 'p-' + step); });
+    bar.style.width = (Number(step) / 3 * 100) + '%';
+    store.set('tab', step);
+    if (history.replaceState) history.replaceState(null, '', '#paso-' + step);
+  }
+
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ show(t.dataset.step); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if(e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % tabs.length;
+      if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+      if(n !== null){ e.preventDefault(); show(tabs[n].dataset.step, true); }
+    });
+  });
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){
+      show(b.dataset.go);
+      document.querySelector('.steps').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  var hash = (location.hash.match(/paso-(\d)/) || [])[1];
+  show(hash || store.get('tab') || '1');
+
+  // ---- Status per step
+  function paintDot(step, val){
+    var d = document.querySelector('[data-dot="' + step + '"]');
+    if(d) d.className = 'dot s-' + val;
+  }
+  document.querySelectorAll('[data-status]').forEach(function(sel){
+    var step = sel.dataset.status;
+    var saved = store.get('status-' + step);
+    if(saved) sel.value = saved;
+    paintDot(step, sel.value);
+    sel.addEventListener('change', function(){
+      store.set('status-' + step, sel.value);
+      paintDot(step, sel.value);
+    });
+  });
+
+  // ---- Notes autosave
+  var notes = Array.prototype.slice.call(document.querySelectorAll('[data-note]'));
+  notes.forEach(function(ta){
+    var id = ta.dataset.note;
+    var label = document.querySelector('[data-saved="' + id + '"]');
+    var v = store.get('note-' + id);
+    if(v){ ta.value = v; label.textContent = 'Guardado'; label.classList.add('on'); }
+    var timer;
+    ta.addEventListener('input', function(){
+      label.textContent = 'Guardando…'; label.classList.remove('on');
+      clearTimeout(timer);
+      timer = setTimeout(function(){
+        var ok = store.set('note-' + id, ta.value);
+        var t = new Date().toLocaleTimeString('es-PR', {hour:'numeric', minute:'2-digit'});
+        label.textContent = ok ? ('Guardado · ' + t) : 'No se pudo guardar en este navegador: descarga las notas';
+        if(ok) label.classList.add('on');
+      }, 400);
+    });
+  });
+
+  // ---- Download
+  var titles = {n1:'PASO 1 · Eventos deportivos', n2:'PASO 2 · Migración de Prestige Recruit', n3:'PASO 3 · Participación (Consejo Asesor)'};
+  var statusName = {pendiente:'Pendiente', discusion:'En discusión', acordado:'Acordado'};
+  function download(){
+    var out = 'Propuesta UProspect × Jeselky — Notas de la reunión\n';
+    out += 'Fecha de descarga: ' + new Date().toLocaleString('es-PR') + '\n\n';
+    notes.forEach(function(ta){
+      var id = ta.dataset.note, step = id.replace('n','');
+      var sel = document.querySelector('[data-status="' + step + '"]');
+      out += '==== ' + titles[id] + (sel ? ' (Estado: ' + statusName[sel.value] + ')' : '') + ' ====\n';
+      out += (ta.value.trim() || '(sin notas)') + '\n\n';
+    });
+    var blob = new Blob([out], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'notas-propuesta-uprospect-jeselky.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  }
+  document.querySelectorAll('[data-dl]').forEach(function(btn){ btn.addEventListener('click', download); });
+
+})();
+</script>
+</body>
+</html>
