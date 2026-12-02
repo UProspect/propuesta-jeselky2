@@ -80,6 +80,17 @@
   .seg b{font-size:20px;font-weight:800;line-height:1.1}
   .seg span{font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .seg.s1{background:var(--dark)}.seg.s2{background:var(--red)}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;white-space:nowrap}
+  .badge.ok{background:var(--ok-bg);color:var(--ok)}
+  .badge.wait{background:var(--warn-bg);color:var(--warn)}
+  .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .checks{list-style:none;padding:0;margin:0}
+  .checks li{position:relative;padding:9px 0 9px 32px;border-bottom:1px solid var(--gray)}
+  .checks li:last-child{border-bottom:none}
+  .checks li::before{content:"✓";position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:var(--ok-bg);color:var(--ok);font-weight:700;font-size:12px;display:grid;place-items:center}
+  .todo li::before{content:"";background:var(--warn-bg);border:2px solid #E2A93B;width:18px;height:18px;border-radius:5px}
+  .flow.five{grid-template-columns:repeat(5,1fr)}
+  .mission{font-size:20px;font-weight:600;line-height:1.4;margin:0 0 6px;color:var(--white)}
   .big{font-size:40px;font-weight:800;color:var(--red);line-height:1}
   .big small{font-size:16px;color:var(--muted);font-weight:500}
 
@@ -135,6 +146,7 @@
   footer b{color:var(--dark)}
 
   @media (max-width:820px){
+    .flow.five{grid-template-columns:1fr 1fr}
     .grid,.grid-3,.roles{grid-template-columns:1fr}
     .flow{grid-template-columns:1fr 1fr}
     .flow div{border-radius:0!important;border-left:1px solid var(--gray)!important}
@@ -164,12 +176,12 @@
   <div class="wrap">
     <div class="top">
       <img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlgAAAA1CAYAAACdk5VxAAAvnElEQVR42u2deZxcRbn3v1WneyYzgYRFthASZAkCssl+QYIgyioQSQhJQEUQo153rut7k7xXRb0XeXFhUXEjBAhRkEUQ2UFAFtlRQggkmQQCGJYwM5mZPlXvH1XFFE2f7j7V3We6m3s+n/6EkJ4zp55Tz1PP8nt+jyDgWgjRNIgv2HLC17qj6PP9Sg2hyVV9A4E2f6BjHR06e+XSp+eAnAeKBl1vPvP4Cd/pEtGp67QaTPPMWqClRmgYUCI+aHZPz0oNQmDWYq8IiIEfACcDg5BCLiNzvQY8BlwFLAIK3jqqudx3dweuectbbr1LWHk8DlwNXAEMpJRH0pWzsnXXjsDBwD7Ae4BNgc4mk0cBWA78BbgYeA6QmD2va7x3hNF3d59xwIHAAcCuwGbAmCaShbb7o8/qy++By+wa0u4PaX9uF+A6T1daVWdetzpzjdWZ/jrojLT3dvdYD9gPOAh4H7AVsKH9XrNdMdABfAVYUKUsir8z0a51P+C9wObA6CZbpwZeBO6y9uEBb0/oKtZ6FvCxFjkn01zK7suHQhVa3Mrk6Kktn320O4p2HNA6lWVQQJcQ9MbqwY1WLtv3CdCNdK7cC184fnzXGuRTXSLaapC0z6zpFpJeFd96Rs/yQ0o4hG5TjQYW2wOj1a77gC8Df01hIJ3j8APgP2iv6yFrJG+t4cBwhynWYZgOzLCOVVcLyeJl+47/x3MEdKAuSk+WhwEft39u0mL7427gs8DDKfeH05n/Ar7dZjrzCPBV4KYadMb/ud3tIXwMsG0LyWEdMAlYUWQDyumDAD5i1/sBYIMWWu8A8Gt7Bqwt42S1wzlZ7XWmDMkEAfqp8cv+rUPKHfuUimOtdSHFR2s9BBBJddE0s7EaGoXMMc8sXpXy0C4ht+rX6Z9ZaQrK7I6LvIOz2CgI4EN20xS8SL/ZP8p+9rHOxNFU915chDkKONHeK26hdVeSxx72oDiBsH3qsjQCmA08ClwITLbOlbL3VU0uixh4F/Df1oj6GYa0zqbbI5OB24AbrcO5SYvIw5fJvwF3APun2B/Cy3Cc1IY6s5vNeE6364pSOt/OudrGZkUeBL7oOVex97uaUQ5D9tmus85VVMa58vXhKOBeTCXheOtctZJ96AQ+DdwCbJxwRvrn5Adb8JysVh4a+Bfwu1x4SkjPzAvJkNY6jaHVoAXk+pR6IxL80UtqNeza2S5eK2ZJKbQIeOacELl+pV5+A3U9wFyI5709XaqBWZ7n3iopf+GVhPI2rb0rsKxC9OX+bbJNaauUBrUV5JEDfmuzFM9UkEepLMUk61Qd7N3TRa2yhWSh7bN/HFM2nJMyQ+Hk1mFLA1/2dF+3kDyK98f6mLLY7taoViqPuGzFQdZpaDedcY7mr2wGeHGVOuP//GnADzElQCdntz+aXVbuOS+xaxIVsnRjgR8Bp3rrpwXtA5hS317WMT6qTFmxVc9JqiwPRzZwfFGmLLiKaRBfvN12Y7TWxw5ojU6x4a1zNdglpdBa33zaihWrGo29cs983mbbbIoWR6xTSuiUSiog7hQCrfW1X+npWbMQoiLslTOa42wGS7So0cx5h8bXPdxJpTr8yVk4yiMoj25MKadax9z93BGYMtLB9u/K/lvUgkZF2GePgW8BO6XI2rgofgubEfyyF/nKFpWH/563BM60+6NavZ/VpjrjHIcu4D+r1Bkfg3Ye8AvrXBU8OcsWwd5EwEp7wOqEAMTJaBJwp3WuYu/nW1UfOmwG7wibwVRF2CqXvd0COLyFz8lqsIMLAJFq0861L763r3BEdxRtVtA6FlVuBA1KguiSsrOgdRxpfZEGsXODN5J9ZmSucFx3JMfEUPUz+0IraE0uYn7CxndyPB4Dxoxb2CuPrGGYgsEMJa1FeKWjo7yfpQ0PDI3BRmxUxbt1h+5HMaDfjb1MmKT1sxTOiZhdpgxQKmOzFaZ88H5rhGWb7BdX5jnJOhWFMvvD6cyG7xCdOdrah7iCTFxG91K7r1zZKNeC4GaAK4Fe+/w6wbnaFbgd0+jgGotkG+nD5+17VUVrBziuDc7JcuD2HuBmQMuAG2iknmUa66oDuWpQnUJICb2DKj6rb0jvcvqqFdcIYFrt3VlVbXoNMwNDRZUXQg4otaS3o+MuSj+z+/tM2ifVvwmmu61cLR0M+HSDNlSWYnlsaLM25ZyKyBrLQzAdZrJEFNcuBvQQ+9+VHArs/rjO7idXhm63iHW8zUhQoSxElY5HO+jMGEwHXDmdcTryK2NaGbL6Ilp0L2CzF6WaQFywMR64FtMZWGhD+yAw+NXxntPhO6Azac/LrW8RppM2l0sBFJfzQP1q23FbFQY4ZJ1SVaX3nHMVoxcPaTFt9spljxSVl2gguF3OA/WLiRN3JGb/dUppkT5iVB1CyCHBwi8sWTIwB3Lz3tpu77dc75OyTNCsl3sv76piM82i/S9nJDatAmO0FXC5NZqqTaLSUhmHza3jtKaK7NVvvEg914b7Iy7aH6KCzpz8DtKZjalcTvwKcIp1rvItvt5HMd3Yoqg86PQmDyy0dqId9cFluTsxjQorvAylAnYG9m2TczIpc/umgy3TeudDg/kTuqXs1uUjVz/7Q0HrF4cG+fDslc89ciHk5wwD+HIMY1IaFlGoAid2SZkPbRnuVyqOUZcmYCacDE+qE19SMynKYAVnYhKm5KPb0JEo5VT0V2FYfu5lJ9pZJpVKfE4XPgUc62Um3qn7w+nMNhiAO22+P5xchio437timh7iFt8f7ly4LKF70q3325iu03bWBxegdyack7k2Oif9IEtgmqEedA62TIFlijUIpZhRMOB2UQ2oPS+EHNTqzNmrlz03BzrOgKF5wxuyYD+x5+XW7ZoH8Rwm5zR62pDWqQ2aNuB2UUDf95mensc1iBLcV67lemqbGE3nLA0BS8ukusGk9PNtXOooNo7PJcjDORNTMeDNQptia/y1r8UQTCYdrApDFnpWG5ZJS+lLL7CkTGbe6cxUe/AU2lxnXDS/tIxMBHCul7USLbwHIgwX1MISgbgfkH6tDZzJamEEq4ockHwbnZNJdnGB3xmcq5b7SkD8y4kT98jHvG9A62pKbapDiKgvjp/bZOz6l81ZiZxnDm1nfN+LKS+NwYCBr/c2qqq1fOiY28eNX3ZAh5A7DmqdulwjDD0DQnOJB5gvJLRcb+e1E6smiqpDGaufwNA0iBLrcRHa9ArKUg/G75GWh9s3/wCeLiEP9/e88enLZvPaQR5uDX8vw3Lv9OJLmMaApFJIO+2Pu4AXyui/y2jOqOBMtJNMFgNPJYCdYxuMHBzAl9Vs3Zfu+e+kNJWLW/+3KjjX7fTul3kBh8vuHwBs7wXkqk6Yt2bYJxJDLrvI/71VOVhPWEGrAjO6Iyl7laqmdqzyQsghxO3TnnxycOFw62mMYW3+I8NM1rMxINg5Nr2Gl0asacNpy9eV1sHSoCPI9Sr1hpD8IYH7yl0nes9Mm2AnLvcirUIJ47gfpp5eSq7Ky1qINpHHIs9RKOVkH44Zf5N0WDh8STtkLYQXqYsynXKnJjic2ttb7SKPS0ow9xfrzD6Yklgp/EmzykQHPI+vM0MldMbZ9C/WYN+bKQPinuXiEnvA2YeJmIx/EvZoEFMJaZd3f411OPxOyk9lSM0wEp3btzM8TqxqB0vMg8LZ48d3Ka2nDqYttQm91HPSHKv1961zNeC1px6F4ZC6EPge8HzCjKaquK8ExBdus81YPVA4dkClLw8KiDuljPpVfOMZy5c/P9Vm8UocJJtiyNU+iWHiHVs0+oAMoxLhRQs7YDpz0qbec/a9XJEQAYgSPD6ySCkHgHPsIZzHML3HWTU3JMjj3dYApo3MIntILEyQh1vLJxIiUO0BH8+z9xrtBQ8iY3k45T8Aw8yeJvBwh8NLNiCihG66LO9RmE7UYodTW8N7LgavMpL7w+fo2g9D+Bgij5cxXWEk2Cq332Z438mVkMmPMVQFzaIzE4H5AQeis9mXlimXbYcZBxNCVVHAYHl6mqRi4OT1sPd8xeudbt9pocS7B8OX911gNaaqo73zciTe/ebWZo1K6Wi5dzm/KHAAQx774zpCNn5qz15fZ52sVmMqCndjeB2jDM7k5cXvK1dFqU1OA7Wejg7ulHLiOq2USOOsaDGE8ZacgzUKQzSmrSGRRTXaz1lP//v2QBoo0eZJFdxXMYPxEd1RtGmfUnHa7kGLMRMCMR8QO719g0VeNm53zFyx7wDnN0n0cZB92Wk6VdxheDvJqW5HRHpcGeM4CtMZtAHwDZKxOlle+3i0AmnlcTemRCgTDotxdh+Uis58h3QshmTzoSaQx8kJDnIleeQw2efXEoIfv1MuyYiNwpQPxwLfBF5tAnnMqEEe1wKvJMhDeGS1U8pkX7qsTDbAkPw2g0z28BzmtDpzr4UZJOnMVJuxSXtvCdzjlWJokQ7T6WUyvhpTKu3GENbe0ST2YVTK8q3TnUcwg5+LOykfruPzbWSTCMUydfLc0p7JZ9lgbkRTm9VUzGZFAi1SRgsJYHhFaYfFjePY1EaTf7MHufKAYxU96SdL0/GneWadFyLqj9XKUUPrbsQMo45LcoINHyTjrEN4H6azzme/jjL+jMKMmwhNpV9SxbzFzRPA7S4K6gQ+g6nDn150j6w/HcAZNchjfsLPur9PwRDnFcqQskZ2L//DRlbdIyAPtxc3sRmAtNkDWbQ/ynXKTU6Qmb8/Ztv98WlPbrkRkMeG3uw8dyhW89FF+6McL9BhGF6gOEEmePu0WCbRCOyTnH2GUPD5goT3Xy1+s1I5Vto9FDXRJ+lM2xszozGpPOicgn1scPtbu1f8bt2sdWI24Z2UlyaMgKrHWtw7P9UG+oUyTutmwP/D4EUPyeAMEqkcLDdm5qLNN98EwVEDSterfioqjONwacXdMKy4f7TRVOxtUpHEfXUFxBdusc0EoQ1flwgpDwqBhitPWb26d87bGXlLHSSuK3JvzBDbs70NoFIY7Vo+eENotwssd/yrTLmj2KnUVURvm2CoC67HEHWqEZDHXhh8VIg8XgeuLiMPqgAu+/LoxIwQudMqvRgBeRwRQA7rZPcU8NcEkGpxp1yl+8cYnqTzgRswjS8joS8nYKg1opQOXh6DubizAmjXD/aq0ZlimSjPJmYhkwLwPvu70/AVue++Ye02JcDtzpHYJSW9i6+PV9r7DmYkk7QOd6nSsKgAdRGebTzFBuqnWD3SGT5/wdrKvQPfz7oycIp66PWgV3Kt5Eu49eyBYVY/1+pWo84gXQpvU6nUVhjMdXxkPRmN7Q0otdXggPlTyD9iD4XzMaXDcvgs4/zk4o92CdnVVx0g/22O54DWOqdNFLZzaZoCl+YeVQSoc9m5L9vnngI8njFWYGaN5Y41JWTrnn88ZhJ6Nc525GEJDgcOtEZ7WcbyCC3/RNYxfLGMPNIQzEaesXyfvfcEDF4gC3nUQg7rZLeQ0sBlvxxyUpXZCX9/fAi43/55V0accu7+92NGG6WhTnCjXJ61Rl+UYe7eAvhwgM58yGbx32t/TxZ7RHg2JBRi8Gdro5Pe4YyAe7v9d0OCPtKEjQ/VlIZLBSgFu2d+i6E6uCmj9fp4sVzA+4kw5c1G7VV3zz2t/axkc4VH+AxmfM8HMESn/Vng23JVGuSZSo9oCdPhsz6PwWedZZ2toeIXOdd2+inFjFjqkPS26hBCrlPqsY1XLb8Pm8WrcJCIEhwgBZvhGgzsxghR6NhmJo6pofxTbt6iwsxbHJ1C+YQns6etwRAZHRSxzSJOCZSHIBkY7+RxUkqcivCe7RZ7WGRxcPrg4smB0WkBA0ynyk45mQJ476LAngzb1bWHDXm4TvdK0pn1A3VmCWZ4cFY6k9YpKLW3S+mM2/PrBeqju9/8GigEsj67lA1Gx6fEMrmfXWkzWWRoL2vldJxf1EzTCJmelNJBl15mfKXNsmXioMtKY2Z+Pu7dk3KIAwe00mLkWmN9fNbmNtV3L2am15t4LsvXpc/bcuJ+eSn2XKd1CB2/ygsBiEunQTzn7T/vnmUve5CUqjX72aCnMjpA3TP43Vtpyz9LbASiE9K7wsuOiQAivt9ZpzjKaM84vNgWgfJYbp0gXWLsRcEao2mBxsjJIysWfL981xEgD4EBFz+ZsJ/TlEPKZT6e9drVs8Kd5DGlmA776bSffIWSYaU28LQl5FI6M98GaRHZzZH7YBm8WKUMxkqbcSnWGV8fx9WgjzeXuDcN2i+iDk73yQEBg1vvVZiSaJRBwOESA/sD23qluEIVH8fW77ppdQOcF2dzuzAl/RDnPwf8IqOER8UMlgSUlvH0bhnle8NKbYj6bQwfn6VsivAaDIjtS4B0fF2RYOsOIURB69QEdgJy/SoekFIvrBA5zPQOkiTQ6oIGevONKP8ssoqVS2g13p3h2nyUspTSD4ZPLKPSoMOtzKzBwP3eDe1MkMf7rTEKbe2/vkxrPw0iQ5xep+aHUt2lozGlthDjpzFt15QZ0dToUmG5g0cHRtuhs9ccXcrvMyZM1F6HaYjOXIlhtS/WGZUSi5akj30J5WndRCVDdy5sTvWl4VJB/CUj8Oxf8BzMtNefSO6mrUfAHGNwqxMDbe7zwI0Z2txkh8mMmSGntTgxZMyMW1isda5B+KzYI6v7A3DntW5TCHV/f6wLUoicTuGtaohHSSn7Y3Xnp3uWP+OyeCUUp9xB4iK51R47fVa1860x7b5p35eT54Iy8xZdbV4GYidusRFoluWwLUmmT0g1tLPCQRSCdbsa04qfRaraL9/tEmic1tqIulx58INW5nGAvJUNlGZnzP1Tyr6sxQztvR6TgSbgmfxyRi4Qy3QbZtRMVjrjOwXU6BTolHQm1dz70jL33hX4Pwkd6iHBWSfwA0ylJK38XTn9OExpOI0+uO8+isEGigwDMIEhmL4h5V53NuKmBuquLgqYQ2zuVZgGjGhEHaw3x8xstc1+edROIWNmnFGKIvFyAw8Nl5rc13bymPA3jl/tEPm1ErFhAZ1K2wQIocX8hEi9moPEyepqTHq3VLTVKIdiagKZXTUKfR/wWJnsRGcNtXnR4Np8kjx8+oS08ngQb2hnCSd7I2rHumV9lcu6VlO+W51gnHQN5RBfLsfQXNcPgF8D/2F1udrDw8ezTGtSPEuSzhwb4BQ4m/eotSMigfsqRB/dvR9K0Ef/3ifU2eH4bCApZS3VBF1EdZDF+eH/7svriG2sd0ZwE+DIAAe9Er3MCIHcdWFmXkYMpXewtCm1qT6hC9cAbFF/j1F7nvPSIml2a3S3StcSpHOIqC9WayIZXwMlR+PoKtLc/ssUGQ0xVUVzzupZ/nF/PxgD2g9l/r6hDAdao8qlodgXZ+B0mVFBR1knK+QgWozplMsS7D8aA7YOBS7/rgzHl8t8fKjGURhxkw1udbxUe2K6YNdU6ey4bNCBmNlrITqzBlNyyVpnaoEYJDkFteiju/eChHu7dzXJyrxQ48iygod9WxWQ7fBLw/sFNJPkygyNJkPsaugeUg16JpcRHBtocx/HZCNFljLNJY2Z+eXGO6xf0P3HD2iNNuDxVIZylJRRfxzfeMbKlT1TIZpX30XFHoHkbdYQyaNBPwDi51HHjp3QOZDCMTSjcUQUF/S1p6/sWbMweTTOFtbYijLZq0cxhHFkFH04bpndAo15Em+N/71aqB8WMsxMnVV32G7UhhdbVIbLJZTEthqqg0ZlJnxwcZQSuLyCYXCxSjB+xwdkPpIaNWgiR2sI09DyG5thExnRpfzeOllZ6sx7MSDnkA7TpPFaIXQmxfq4rgos2ljvvlEdxkldFuhouPWeGMCC7/bJ7RmWhps1yCnJZlCD839ZwmzdbB2sudZjj0f1H94dRZvVMmbGpbh3ql/0pTwF6sUA3M+yCigONr9UX6D0KVEkIV3mTcZaCxnJ+VV40eslHCRuneMxbd8yA+PoyhabBBgEt4a/JERrwiM+PJowXAb2YDooo8PCyeNdAd03Pl5sWZlsniOYFYFUB5eOAHC5HuDicqNxThxB3FQj95Ib53I0hovv+gpZDX/Y9bE16MzhNlDLUmc29nRGBDgFz5TRmZNqcDhuozK3Uj2cUff7nrG/U6fUUeFRCk2rEU5Bk8xZpEnoLnbAEGiHOP9DZWbrZu5gqXmgNWKWLfWljtJNqS1+Ibeu60ZAz317qS3kgPDpEC7HjBv5h/vChZD7AAydt+XE/ToE0/qVUmki9bwQsl/pZwa7cnckcF9V40ULb07SRiN4KBBQ/iFh1IM7XDYMyE64+00Y4UMy7fcvrlAunYbBpIUQ8d1LMtVBo4DL4wLLd8Vg/yT26bEYln7ByFG5ZOGkftLr/KzUUHCkdVhCdWYr+2l1nXHTC2pxOH5XBovmnvXxOkItFtmMXNpsh9O391uHoN6TNN7JDtZ067iG2Nw7MbCMzB1WWcx9JUD9bNy4raTggwNKCR3AI9UpBQKuPO1fT6113FQ1GLWCdzDci+lCmW6dq8g99xkw9JNx4yZ1CC7XQuR1OkOhOoRACn3FF5YsGZhTeoZScV09qsIhzPITWq5agsFHicDBvWkc5Kw/IfJYjqH/KCWPWqgOdIU5j43Ubz/rmpb76mFKg4t9/eq2mZ52NvICU3bOVZBjLXQEraozKzAdWqIE9xV1ojNJ6sZ2z3xDHTjlXDfrZTVmO2YG/Lxb2zUMUx1o/vdyGcFa6GUuztDmliUalQC5qGNKt5TdMRREymhGQzSoNUrVjNiPPe6r5cCngAMYHhsgMVQSch6oC8ZPPHy0zN8phZgQAMqP1imlpI4uJXk0DgynueMq6/hZfkSAcRTAdzAlVpnQ/rydNZC1gJdHQh4yUB7fw5TDiuXhE8zuFghefd3DumXVek0NwGVIHtzqO40vY0o0WTGwj9Q1BtOlWynafjemKeSdojPfZ7j9XVfAb6bduz6diS6TpXjEOlkyEGPjzpv77b1EYHlwLGZEWr0nabwTr8gjP31PoIP+6khmBEtxOAmt1IyCDkoVq04hxJDSj2/8/PJ77bBolbKNU3nC6Qd+iCEV/YWnTLHb/HNB3zqZnNb8NCflpoNaF9Iwzmsz2FkU0PedvvLZx+aATBiNk6e2EQLNdLk0663Wu5cJMx3BpPY7sgQGjlCUlAPuBi5KkAdFzkpapnLNW6kOsmJm3oVhoksZAC5eVKH5wWEcbs6Qs2ekrl5M6agatvxRKWcbtqrO3GdtsxxBOhOHGTvTG4OiAjtHLwkghfW7747C4D9DJ2ncNULdg818zQh00DVwnQ0ARyQj+KbBdZ1+P584cbecEHvZ0Thpwe1mzIzQl0+DeG7pRSXhNLTHzyMwoLQ9ga9h6tJR8cHmyo9PL91q/w4ptrGA/FxapvlICMSwYskEL/pATCuwanEHyxnGF4GPl9l09WD+bhV5uLb4kxMcyXpRHWQ5R80933Tv8BMpWfBvozK42B1u/20Pt1wbOuMuM/eEN+pJJ+wl+Q7SmVeszgyVCJydvT6aYSyaaBCdifv+E8Cp3hlTqPJQdQFFL+HTJlQRF1xItnihdeD/tzw4bHPHeDY3ZJbsiGYE33RGXKefLjBjVCRlwGgcLSHqU2pQqkISh4ewythn/y32vpfzCC/nMMyblPMGwb7lcqNxlJYzu6QQBTN7MI3V1BHk+pTqVagrKyhWCGt3s2au3sDgcpYnlDzd/9s3gPm7FQ+KAQxR4dIK8nAEsyGp6p4yc9QaZZw669DNVIno0j8MP4nJiPojrXSTlRxEDTJdVAYE7vbI3piRUrrNdaYfQ+y5uEJ36cyM6Ezcc11q9fkCTGe17/zoCkHnTZhZimnB0PWapHFZhrQcBEJLijGCjZ4+cTiwaSD31bM2SByxjKB0tArzoDBn4sRRCk4YDBiNo0F1SikU3PWpVasWlxgzo72o4hz733n7Z84eQJ/BtGLe4OGskqIQMQ8K52633Ri0Pm5AGb6ulBYz7pRSo/VfZvf0rCzB1+W3XB/TpFw9aZoFXObqCMzg3iQ8magBrNkq8hjyunaOwLSZ5xLkUcxUHoIlWeTNaNMZZa/ej8HQhYKLr6vSIXSl+wWYJpT7PPxRrok+InCvuH1ydZnysCjBlt+uOvOqtYe3JOiMczi2JT2dCTXQmbhD+A8YrORP7LkiK+zFTo9cNKQT1n3/BExpOE22zn33bwxP0ogz5JeKAz8qo1mys2rICC5iuGSsRyyDdYVViC1jMblDincPaBWUsbC7uByHh0uh/8xmsT6BmY59I/Aja8SoBkg+xzhDccdAoRa+LqlBaMTFCXxd7jmOYLiuHrWYUYw9Q3I3piz4dAXnqoDpOjuuzUodvjzy1hH4GPBPz6gnZYO2oLbBrZdmHJ3WSg6bdlai041bMJnPvTHElV1NkMVygdoZwB6B8riO5EG2Tme6CSsht5LOPGh15okymSV/dFdn4KiqewijM3E/vxz4PPBtm1HctsxedO/vT4EZ5rgOkzQWZMh95fbwMdZGDAWQDz8FzG3Q7EEng62AQwMddMVwx7Ya8RIhoDV6ViSERqcrCZkxM0R9cfwqaihpzExx58mv7afUi6+4wedavi6p9SyECOLrygsh+2O1aqPBviS+rnq1XGeNFVFeV1DOHpQ/xOBkChUOTfdvjvm7lcuDvjz8jMrrwNmYWXMDVcijEsFspVT1w8ADGWU26gUuvqQG4toY0411f5Pth2/WkA28uIw83JoPtYdCO+rMWkzl4SwvK1CosA9OqoHOpBaHw8fyvg7cYT+NmKVXS2m42kkajRoF9S0bDIVc3y+yj41wsE6wQUuIg34/hqhXjKiD5UbjXLjFFu9Cc9Q6y30l0pfaor5YXXfG88+/XGLMTNLGUkX/XdXh4/N1CTh0nVIh7dCqUwg5hLpq2ksvvTEHcuKtG8Vn7T7EUxzVpIBA/+MUvMcaqp/ZiI4qUtDF8xZVmaYE3YA1UCPLfzl5rMLgHH7G8PzKSvKox5iGBRkObq2F6NI979OU72YSFfAsokZ8R72DyILNLkwIlMcS74BWTaQzWdiQFzDZ159WqTNu/+2FwW+GdK+uxfBq1eJwqKKmKpGi8yyElPUkLxOWq9MkDRpI3LkTpjs/xB4NYjBujXIInQ05qYZZsgsSZslma3zmMjmC2wsy6jhmlJQb9gaU2tyYGSHExSlrzwTyU0hA5UTHlG4pugMA+QByQGu0MpFSKe4rgVCRjD5SUIXOFok+X8EA+x7A4NhuthGcnzZVVTJ/H5ZQDnN4rnyTHKC6TAr5FetYPoChSPiLNxOxWnkoTKlrvwZRHdAg7MLJNYCLL7dGNMk46SrLSpXkSkbycEzQofK4oow8/GHXh7eIzpS7XrU6cx8GunGT1aNqdUZ4rfUhDkfO6uoLdXI4GtlU4peGpzRgkHojHawTA5jRnUN4K6VHidUzQNwDwyIQMruyj/Bu0HpHd7crK7lZBiee3oDlhZDrlHquMyduB/S0Bi9qrqGAEBeiZhS0dAOqUz1zh3nmxzZ+fvm9CaNxCv859YSOC26+dTKR+MTql156DNhgpFOOCc5FH/AaBsP2YgIGKE6hfMdjymHFyucOivNtJijHMKgz1EApK9ffYIYFp4lYtIet8RW+3x4U9ZLH9BoHtz6b4Wic0FmJfro/iclaeoO0f5lyZp17r66D9ZUG4TdKyWMiw8Sfss7M3k5mx2JaypN05kIbVdeqM42yIf2eDVkdqDPO4Rgd6HAUl2NFCxBhutLwhMBB6itt4KczsA/+rMQTa8CLNXJWou+gy0AH8GbMdIFopPUsNw/U+VtuuX0E71+nFSKAzbdDCDmIWPiJZcvWzTH3bFhKzpUffzlx4h65mL0GtNYBGTeVF0IOIC6bZtjgi585AuJ5V1yxC3Dc6O7uXXbcdtK3nl629PJCoSUofvw2+TiAmXlWgqPjmPU/hSEf/bo1yvW4JmCGd6d1YvI22zajigG6aeThjFEHrTO4tR7g4r9hAMwywcEqYJpT9gx8xhvKgMVpIJajK1Ae9zLc3aXKlKIq6czpdi99zcuiNrvzkFZnnIwOwwy8DynH9tismW6BTkxdh0HqV2G6i7PShxjD6Rg6K3ENjWNGdw76KKuzoRnBpnHQc2YFuRO6pMwHltqidVoTRXrhQoheAbGwsZ12ERDHBU4aHcbXhYCoT8WDmtwVZfi6nNHUvX192y5+7pnLxqy//id32nrSmXc/cv8jWmsZyBjcaGXXgTVnp+C7YgCbSalZYRXg0/Yg/zbD9fhcIIZBYDAeM4B9Uhhm98wnYWZ4XVrEOq9rMNT+4NbtA43RK9ahyHkNB40e0FsrOewlCQ5hcaecCujGy2NYv2uhTQiRx4zAIcbFzN6qDJ5lvwo602kDE6cz53slDd2ENiSu4R61OBxXYxpPRjUJYW1SSdTZh81ILg1Xk61b6NEViQzOe0V4d3Fknas1DXIInT59AMMplub5XEZwtTeXcsQd9NzCqURr7tHTCmHcV3GXkFGfiu+YvXL5gxnN+7H311MD+briUVLKfqXumr1y6dMl+Lr8g+SjLpMRxzGvvPrqYQ/+45G/jt983PduvujWsycdOWkggzIHGYJcSVEOizEg6vNtyeermIn2IfJwyvpphjmUqi0/ue+ejcFuvFrn2nstVAe/wfBJZXntjinhhTiEa0melej2hN8plzbTuIRhbERWh+cuGDxHWixHZDML5cDWfgk5V6XObIhpsjge+ArDnU66DQZiOyzahwLpTAatHlfVSd4E61XW9o0JzI7eTbruRupANJ0nfFaiqNBNWy8nf1aAzfUzgmubZaJE7pV7tj4wQu82YFjQZcixLBGPXTBu4v5Cq0hI2bBFxUpHkRSxEnrPnJBbD5ryYAhfl5DiLRO2VQlD4R8kb47pWTcwMHrl6ue/u/eJe07ZbaedTnvkyScfaeLuwrSOaxrm78grQ34Yg/mZjGmPDeWueQjTCn5mCoMlPZ6q79ssQVQnrMKGNQ5u3RT4Rka4PSfzQwMObCf/cuBi7U000IFUBL2YEpnMiGzVRcPCK3+nkceNlGf2dlm5EJ35oA0mDsaUZVvdhrjnn4LBUsYpHVph98f0JpGD2y+PAteXeD/F3cVpsYjO4fl6xvCB7TEM9zrl6CLhddPqBpUHY/tsR9ZhdmVTBCzigvETLugS0Rn9Oqh78M1QLxLZljuHjEMo0o7GySEoaP1KJOLtT+/pWWMB8rpENuVyTDo/TgCt5js6Oo4cHBy8vhnAdNRednVG/8aA7IeymaOdMKByEVgqlJjSwEMYBnIdkMI+GAMsr+WduOhnlo3Y4hZl8E/rYB1unayoxOBeDYzFUDhsEgBwb0V5HIUhnyw3PukDGHLVEJ1Za3Xm+TbIYrkD/HobcKk20ZnTMAPg/YyIW+uO1gGLaihBM4KNDWlHrM0B/m+DskPunp/ENNCE4PeexGTv42ZxsnLA/jEaEbg5XGiotFYjNag6jeEcJUWuN9YXnd7Ts6YEX5fw6upHlGm5zgNPDg4O/rnJugrrkZrVgeWwK61zFerYaC/L8e+YOroKiArPY5jfJfTQcj9zWI3cRfEIKLlMqRvOkP0dAy6WCUzlGng3ZqIBNYydiUeg9B0FkFQ+ZIONSjxptZSQ/2idq1YP0JwN7AAm1QgwbhbclWSYA6y4ZO4crMlVlobT4ruaSR9ckPsaBj/ZKLLkevANXua9i6boRssJLTZWJoVTaw5KNrn3oPMI2RfHr8qh6GwNYu7bDz+HM5lKcprbvcxFGZJHZsX8fXQNYM35dcwc/Nlmjk5OEcm4DredMGW5uXVw9rap8bCIWsSxxsosLgPSxu4RUQNTuWgw0L+e0f23vKkHSTqzAbWVkC+hva71MVnOWrI5zbA/3CF9LYYCJ8nG75BxMMQIZXNzwP80MBjwy5cHBrLhD2GqTk01O1dq0RYA7Wose2GUFDIW4lunv/js6itKg9sdGPezCUZCe07Y5W0yCNkdDEfbAzROWZuXmLlUd9cpunHK9VXgpZQZQqf83wB29rIRtLCxb+Q1ZNc432ZrKhnP3hYrhYQerAswpa4keURWBkdgyqUhOvMMBs8i2miY+joMnxZtUO6sBs/T2eb2wTlXj2PGrDUKKya9Bqt8gD4JzOSJxc2GZZRo/byEkFl+tFDtqzBayvxapa6d3bPsvIUQTSuNqVCYlv/3JBzO7mXeTdgg0ma8fB6f0Knll6ccGFqNwryIAbunkbFTyg5MqTDUGXA/s6bNjWfeGqXPVZCz+/8rbETfLp2zpQ6Tp6uUh65RZ65geA5mq8vSB6mvbJG5rZUc4CcwzQflgsbVtO+56eTQZ/f5QAMdZ6d79aKXaR5PXSBuixBCt+lG0VDoljLXr9XjvcQfmwNyamneK4VJcf9XFSDAS1qhLJqS+fugwNbqRmTzXKnqtxiW41yKzJjLOhyEoX0IAai7d39/G0Tj5eT7LwxdwGsV1umyiqsw2CTdRlmXYnlMYXg0jC6jM1tjZpSGsMPHDGN72kWOTsduaXEH3L2Py8qUiN3a/hbw/ltJBgI4BXikgZyPLsDYFwPvCKGXeRXDn0azYRllJKLfDWg1GLVhVOqcq0GlnhaROPorPT1r7K7RCQRs38Mwipd6ye5lvo4Bp7aDcXRrPJFh5u+0AznvoTHZPOfkfg5TdkizP53DfBawZQBmyM8yxBnRCpBhWTDCZAiPsO+uGuPp5PfzNstguUP0JUwX5eMV5OHkcALDZJgipc7czzD/Vbs4WG4dv7F7rFX3iOPjKhc0uiz7nRjm+XZylAse59VM4PcpA1wCg9lZAXJ0TUR/svrbdNlgeVrP0sdjrX81WkZSoQu0h2MVA2p9GeUGlbqrX6iDT3vuuWULIZr39heYswbhaHuYJ2U8Ym/Ux+omY3GvNXJvxtSsc4oWA/NSOnDOIdoAM34nbVuyazF/wq5Ptngjg2+M8sDDDHOWVQtadYZ3gY3cW725I/aY1B+x8nigCnk4h3t6DSXoBS3UBJFWZxYD53rA41bbEw7P83QZm+Myur3Ad6voNG2V9+dKdS9iKEoWNFjPHan3+phMesjsSjeOrClxoVKDlJ25r7+hCv9cT0Z51XpK8WaXoHOsuqSM8kLIfqXOWTFm9KH/vmLFKg2yBO7KbZ4dMOWocgdxqw0irTY1uzeG7VoHMn9f1cDUrDPaP7JOQRQAeD8B0+mVtlToHLwv20Mjbw8M3UK4GOUZR7f2n2DG//wzsCPI8YO96AUnusXk4bO6/8zK4x9VyMPpzB6Es8O/YbMCtFmZ1dfXb2O46Drs/mi1dVYTNDp7cqG1gfkWXKujTXG2zo3C2RfT5NHoIMo1ixyOoUaKA5jblwG3NitsITcXmLd06Ws/njDhyEjpa8ZG0c5vxDEKYgFCN7EjIYxTpQWInBCyU4goBgpa31bQzD2j57nbAeaAFMmDa8dh6rcblSkHuZe5AoMx0G0QsQivPKhSOiAu0vkzw9m8uIEUAkPAZ4C/puSWcmDkczAcT2lKjc7Z/hemlHaVdUT9+zbzu5VF+JA/Ad/BlHQJjLqdHizBkElejuE9anaZlJLHDVYef00hD19ntNeFmUZnbsJg2WQbOljukBvAjJCZbzMhtABuz+l7GjyPKxXOwGDqjm1B++Bs/t+BH2BmI/r42kY75BqTDU47HqlgHfhFmO7VpsyoC+eAzAN13oQJG+Y13xHIj+WFGB1r3bQaId4kERHEaApavySFuEkT//r0FSv+gtkp0bTSm90dsjsA1wHbVvlrz7EZjXbgvtLWqXwWM0sr5DrGyq/RKXIn73OALwbe47fAqQFUEu4gHGMj849jWvOb/RrE0GfcZI3//UXdsrrWgeuYEuw3MXxlm9P82DNfHvellIfPZv8sZoxSyDXFOutRG5SdK8kKYDbweUxnditcCzDYo2qDRn+tnwO+gJlC0QrXc8BtNlC60XMYRcajexbXcJ89GK5uxM2axcAfenze+PHv7SA3XaEPBrGl1jrfbHMxhNCva3gBxGPAPZFQd5y2YsUqG4qIK0qXBH18zlbW0G7PMJlcpUzKFAxOo9Vr7m5z72zHHwyleL2ulPiGNSZZtO27ZxuDKRd2pcBVae+7X8AMX077vH62YTxmmO37MMOuVROohnsngxgywH9iuv0e9/aprDMLsy+TLTyZNMMYnWJ5LLbyeLQGebj1vgeDCSwE6Ewv8CVMaV20cYu/r7Ma6MbMyDzA6o9s4vLmuQzPhowD1jrG6sIBmLKXbhL74JymF6xj5fRhbYnAKcsz6CAM7+RQAESlB0Pl07R69P8BFjwzqSNy45UAAAAASUVORK5CYII=" alt="UProspect">
-      <div class="meta">Propuesta de colaboración · Diciembre 2026<br>Presentada por Keli, Fundadora de UProspect</div>
+      <div class="meta">UProspect × Prestige Sports · Diciembre 2026<br>Presentada por Keli, Fundadora de UProspect</div>
     </div>
     <div class="hero">
-      <span class="eyebrow">UProspect × Prestige Sports</span>
+      <span class="eyebrow">Resumen de la reunión · 2 de diciembre de 2026</span>
       <h1>Propuesta para <em>Jeselky</em></h1>
-      <p class="lead">Tres pasos para trabajar juntos. Son ideas abiertas para discutir y escribir los acuerdos.</p>
+      <p class="lead">Lo que acordamos en la llamada y lo que falta por trabajar en cada paso.</p>
     </div>
   </div>
 </header>
@@ -180,17 +192,17 @@
       <button class="tab" role="tab" id="tab-1" aria-controls="p-1" aria-selected="true" data-step="1">
         <span class="num">1</span>
         <span class="tab-text"><small>Paso 1 · Primero</small><strong>Eventos deportivos</strong></span>
-        <span class="dot" data-dot="1"></span>
+        <span class="dot s-acordado" data-dot="1"></span>
       </button>
       <button class="tab" role="tab" id="tab-2" aria-controls="p-2" aria-selected="false" data-step="2" tabindex="-1">
         <span class="num">2</span>
         <span class="tab-text"><small>Paso 2</small><strong>Migración de Prestige Recruit</strong></span>
-        <span class="dot" data-dot="2"></span>
+        <span class="dot s-acordado" data-dot="2"></span>
       </button>
       <button class="tab" role="tab" id="tab-3" aria-controls="p-3" aria-selected="false" data-step="3" tabindex="-1">
         <span class="num">3</span>
         <span class="tab-text"><small>Paso 3</small><strong>Participación en UProspect</strong></span>
-        <span class="dot" data-dot="3"></span>
+        <span class="dot s-discusion" data-dot="3"></span>
       </button>
     </div>
     <div class="progress"><i id="bar"></i></div>
@@ -203,17 +215,11 @@
   <section class="panel active" id="p-1" role="tabpanel" aria-labelledby="tab-1">
     <div class="panel-head">
       <div>
-        <span class="eyebrow">Paso 1 · Lo que hacemos primero</span>
+        <span class="eyebrow">Paso 1</span>
         <h2>Coordinador de Eventos Deportivos de UProspect</h2>
-        <p>Te unes al equipo de UProspect mediante un acuerdo de prestación de servicios para crear y operar los eventos de la marca: torneos, showcases, clínicas y evaluaciones.</p>
+        <p>Jeselky se une al equipo de UProspect mediante un acuerdo de prestación de servicios para crear y operar los eventos de la marca.</p>
       </div>
-      <label class="status">Estado
-        <select data-status="1">
-          <option value="pendiente">Pendiente</option>
-          <option value="discusion">En discusión</option>
-          <option value="acordado">Acordado</option>
-        </select>
-      </label>
+      <span class="badge ok">Acordado</span>
     </div>
 
     <div class="grid">
@@ -224,66 +230,35 @@
           <div class="seg s1" style="flex:50"><b>50%</b><span>Jeselky</span></div>
           <div class="seg s2" style="flex:50"><b>50%</b><span>UProspect</span></div>
         </div>
-        <p style="margin:12px 0 0;font-size:14px">El 50/50 es la base. Sugiero que pueda variar según el evento: en cada uno definimos qué tareas y áreas cubre cada parte, y si se contratan terceros.</p>
+        <p style="margin:12px 0 0;font-size:14px">El 50/50 es la base y puede variar según el evento.</p>
       </div>
       <div class="card">
-        <h3><span class="ic">◎</span>Tipos de eventos</h3>
-        <ul>
-          <li><b>Showcases</b> por disciplina, con reclutadores invitados</li>
-          <li><b>Torneos</b> y competencias UProspect</li>
-          <li><b>Clínicas</b> con coaches del Consejo Asesor</li>
-          <li><b>Evaluaciones / combines</b> físicas y técnicas</li>
+        <h3><span class="ic">✓</span>Lo que acordamos</h3>
+        <ul class="checks">
+          <li>50/50 de la ganancia neta, con opción de variar por evento</li>
+          <li><b>Prioridad: Showcase de Fútbol 2027</b></li>
+          <li>Piloto de 1 a 2 eventos en los próximos 6 meses a año y medio</li>
         </ul>
-        <p style="margin-top:10px;color:var(--muted);font-size:14px">Cada evento es distinto, así que los términos se pueden ajustar por evento con una hoja de acuerdo.</p>
       </div>
     </div>
 
-    <div class="label">¿Qué hace cada parte? (propuesta)</div>
-    <table>
-      <thead><tr><th style="width:28%">Área</th><th>Jeselky</th><th>UProspect</th></tr></thead>
-      <tbody>
-        <tr><td>Planificación y logística</td><td>Sede, calendario, formato de competencia, árbitros y personal</td><td>Apoyo en presupuesto y aprobación del plan</td></tr>
-        <tr><td>Relación con equipos y clubes</td><td>Convocatoria e invitación de equipos, clubes y escuelas</td><td>Invitación de atletas registrados en la plataforma</td></tr>
-        <tr><td>Registro y pagos</td><td>—</td><td>Registro de participantes y cobros a través de UProspect</td></tr>
-        <tr><td>Mercadeo y marca</td><td>Difusión en su red</td><td>Marca, diseño, redes sociales y campañas</td></tr>
-        <tr><td>Reclutadores y universidades</td><td>Contactos propios</td><td>Invitación de reclutadores con acceso a la plataforma</td></tr>
-        <tr><td>Contenido</td><td>—</td><td>Video, highlights y cobertura del evento</td></tr>
-        <tr><td>Operación el día del evento</td><td>Dirección del evento</td><td>Equipo de registro, contenido y atención a atletas</td></tr>
-        <tr><td>Patrocinios</td><td colspan="2">Responsabilidad compartida · <span class="tbd">Por definir</span></td></tr>
-      </tbody>
-    </table>
-
-    <div class="label">Si se contrata una compañía que corra el evento</div>
-    <div class="grid-3">
-      <div class="card"><h3><span class="ic">A</span>Como gasto</h3><p>Lo que se le pague a la compañía se cuenta como gasto del evento antes de repartir la ganancia.</p></div>
-      <div class="card"><h3><span class="ic">B</span>Con aprobación</h3><p>Cualquier contratación sobre un monto acordado requiere la aprobación de ambas partes.</p></div>
-      <div class="card"><h3><span class="ic">C</span>Por evento</h3><p>Si la compañía pide participación en ganancias, se negocia en la hoja de acuerdo de ese evento.</p></div>
+    <div class="grid section">
+      <div class="card">
+        <h3><span class="ic">→</span>Próximos pasos</h3>
+        <ul class="checks todo">
+          <li>Hablar con Sergio</li>
+          <li>Buscar fecha para el complex</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="ic">!</span>Falta por trabajar</h3>
+        <p style="margin:0">En el contrato hay que establecer qué hace cada parte, qué cuenta como gasto del evento y cómo se maneja la contratación de terceros.</p>
+      </div>
     </div>
-
-    <div class="label">Cómo funcionaría</div>
-    <div class="flow">
-      <div><b>1 · Hoja de evento</b><span>Presupuesto, roles, fechas y reparto de cada evento</span></div>
-      <div><b>2 · Aprobación</b><span>Ambas partes aprueban antes de comprometer gastos</span></div>
-      <div><b>3 · Ejecución</b><span>Operación del evento con la marca UProspect</span></div>
-      <div><b>4 · Cierre</b><span>Reporte de ingresos y gastos, y reparto de la ganancia</span></div>
-    </div>
-
-    <div class="card dark section">
-      <h3>Piloto: 1 a 2 eventos en los próximos 6 meses a año y medio</h3>
-      <p>Arrancamos con un piloto para probar cómo trabajamos juntos, y después formalizamos el acuerdo a largo plazo.</p>
-    </div>
-
-    <div class="label">Puntos para discutir</div>
-    <ol class="q">
-      <li>¿Confirmamos 50/50 sobre ganancia neta como base, ajustable en cada evento según las tareas que cubra cada parte?</li>
-      <li>¿Qué gastos cuentan como gastos del evento? (sede, árbitros, premios, seguro, personal, compañías contratadas)</li>
-      <li>¿Cuál es el monto máximo que una parte puede gastar sin aprobación de la otra?</li>
-      <li>¿Cuál sería el primer evento del piloto y en qué fecha?</li>
-    </ol>
 
     <div class="notes">
       <div class="notes-head"><h3>Notas</h3><span class="saved" data-saved="n1">Sin cambios</span></div>
-      <textarea data-note="n1" placeholder="Escribe aquí los acuerdos y comentarios..."></textarea>
+      <textarea data-note="n1" placeholder="Escribe aquí comentarios adicionales..."></textarea>
       <div class="tools"><button class="btn sm" data-dl>Descargar notas</button></div>
     </div>
 
@@ -297,71 +272,41 @@
   <section class="panel" id="p-2" role="tabpanel" aria-labelledby="tab-2">
     <div class="panel-head">
       <div>
-        <span class="eyebrow">Paso 2 · Abierto para discutir</span>
+        <span class="eyebrow">Paso 2</span>
         <h2>Migración de Prestige Recruit a UProspect</h2>
-        <p>Los atletas y contactos de Prestige Recruit pasan a UProspect, con beneficios para ellos y comisión para ti por los resultados que genere esa base.</p>
+        <p>Los atletas y reclutadores de Prestige Recruit pasan a UProspect, y Prestige Recruit se cierra al completar la migración.</p>
       </div>
-      <label class="status">Estado
-        <select data-status="2">
-          <option value="pendiente">Pendiente</option>
-          <option value="discusion">En discusión</option>
-          <option value="acordado">Acordado</option>
-        </select>
-      </label>
+      <span class="badge ok">Acordado</span>
     </div>
 
-    <div class="label">Cómo sería la transición</div>
-    <div class="flow">
-      <div><b>1 · Aviso</b><span>Comunicación a los atletas de Prestige Recruit sobre la integración</span></div>
-      <div><b>2 · Invitación</b><span>Cada atleta recibe su enlace para crear su perfil en UProspect</span></div>
-      <div><b>3 · Transición</b><span>Prestige Recruit redirige a UProspect durante un período</span></div>
-      <div><b>4 · Cierre</b><span>Prestige Recruit se desactiva</span></div>
+    <div class="card">
+      <h3><span class="ic">✓</span>Lo que acordamos</h3>
+      <ul class="checks">
+        <li><b>Atletas:</b> reciben perfil ELITE gratis en UProspect por el tiempo que les quede de su plan en Prestige Recruit</li>
+        <li><b>Migración sin interrupciones:</b> el paso a UProspect debe ser sencillo para cada atleta</li>
+        <li><b>Reclutadores universitarios:</b> se les envía un email para invitarlos a registrarse en UProspect</li>
+        <li><b>Campaña de marketing:</b> 1 o 2 posts para anunciar y promocionar la migración</li>
+        <li><b>Cierre:</b> Prestige Recruit se desactiva una vez se complete la migración</li>
+      </ul>
     </div>
 
-    <div class="label">Sugerencia de beneficios y comisiones</div>
-    <div class="grid">
-      <div class="card accent">
-        <h3><span class="ic">★</span>Para los atletas de Prestige</h3>
-        <ul>
-          <li>Perfil en UProspect libre de costo, como todos los atletas</li>
-          <li><b>Descuento especial</b> en servicios de UProspect (highlights, evaluaciones y más)</li>
-          <li>Acompañamiento en la transición de su perfil</li>
-        </ul>
-      </div>
-      <div class="card accent">
-        <h3><span class="ic">$</span>Para Jeselky</h3>
-        <ul>
-          <li><b>Comisión</b> por cada atleta que active su perfil en UProspect</li>
-          <li><b>Comisión</b> sobre los servicios que compren esos atletas</li>
-          <li><b>Comisión</b> por reclutadores universitarios que traigas y que compren un servicio o membresía</li>
-        </ul>
-      </div>
+    <div class="label">Cómo será la transición</div>
+    <div class="flow five">
+      <div><b>1 · Aviso</b><span>Comunicación a los atletas de Prestige Recruit</span></div>
+      <div><b>2 · Perfiles</b><span>Migración de atletas a UProspect con perfil ELITE</span></div>
+      <div><b>3 · Reclutadores</b><span>Email de invitación a registrarse</span></div>
+      <div><b>4 · Campaña</b><span>1 o 2 posts promocionando la migración</span></div>
+      <div><b>5 · Cierre</b><span>Shutdown de Prestige Recruit</span></div>
     </div>
 
-    <div class="label">Tabla de términos (para completar juntos)</div>
-    <table>
-      <thead><tr><th style="width:34%">Concepto</th><th>Propuesta</th><th style="width:18%">Monto / %</th></tr></thead>
-      <tbody>
-        <tr><td>Descuento para atletas de Prestige</td><td>Sobre servicios pagados de UProspect</td><td><span class="tbd">Por definir</span></td></tr>
-        <tr><td>Comisión por perfil activado</td><td>Por cada atleta migrado que active su perfil</td><td><span class="tbd">Por definir</span></td></tr>
-        <tr><td>Comisión por servicios de atletas</td><td>Sobre compras de los atletas que vengan de Prestige</td><td><span class="tbd">Por definir</span></td></tr>
-        <tr><td>Comisión por reclutadores</td><td>Hoy el acceso para reclutadores universitarios es gratuito. Si eligen un servicio o membresía, recibes comisión</td><td><span class="tbd">Por definir</span></td></tr>
-        <tr><td>Duración de las comisiones</td><td>Período durante el cual aplican</td><td><span class="tbd">Por definir</span></td></tr>
-        <tr><td>Período de transición</td><td>Tiempo de redirección antes de desactivar Prestige Recruit</td><td><span class="tbd">Por definir</span></td></tr>
-      </tbody>
-    </table>
-
-    <div class="label">Temas abiertos</div>
-    <ol class="q">
-      <li>¿Qué pasa con los atletas que pagaron en Prestige Recruit? ¿Cómo se les cumple lo que se les ofreció?</li>
-      <li>Consentimiento: cada atleta (o su padre/madre si es menor) debe aceptar crear su perfil en UProspect.</li>
-      <li>¿Qué pasa con el código, el dominio y las redes de Prestige Recruit?</li>
-      <li>¿Cuántos atletas y reclutadores hay hoy en la base de Prestige Recruit?</li>
-    </ol>
+    <div class="card section">
+      <h3><span class="ic">!</span>Falta por trabajar</h3>
+      <p style="margin:0">Fecha de la migración, cuántos atletas y reclutadores se migran, y el consentimiento de cada atleta (o de sus padres si es menor) para crear su perfil en UProspect.</p>
+    </div>
 
     <div class="notes">
       <div class="notes-head"><h3>Notas</h3><span class="saved" data-saved="n2">Sin cambios</span></div>
-      <textarea data-note="n2" placeholder="Escribe aquí los acuerdos y comentarios..."></textarea>
+      <textarea data-note="n2" placeholder="Escribe aquí comentarios adicionales..."></textarea>
       <div class="tools"><button class="btn sm" data-dl>Descargar notas</button></div>
     </div>
 
@@ -375,65 +320,64 @@
   <section class="panel" id="p-3" role="tabpanel" aria-labelledby="tab-3">
     <div class="panel-head">
       <div>
-        <span class="eyebrow">Paso 3 · Participación</span>
+        <span class="eyebrow">Paso 3</span>
         <h2>Coach Fundador del Consejo Asesor UProspect</h2>
-        <p>La forma más viable de que tengas participación en la compañía es como Coach Fundador del Consejo Asesor UProspect: un grupo de coaches expertos, uno por disciplina, que asesoran, promueven la marca y conectan a más atletas con oportunidades.</p>
+        <p>La forma más viable de que Jeselky tenga participación en UProspect es como Coach Fundador del Consejo Asesor: cubriendo la disciplina de baloncesto, si está de acuerdo, ayudando a fundar el Consejo y siendo miembro activo de él.</p>
       </div>
-      <label class="status">Estado
-        <select data-status="3">
-          <option value="pendiente">Pendiente</option>
-          <option value="discusion">En discusión</option>
-          <option value="acordado">Acordado</option>
-        </select>
-      </label>
+      <span class="badge wait">Pendiente: propuesta de Jeselky</span>
+    </div>
+
+    <div class="card dark">
+      <p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#E7A3A5;margin:0 0 8px">La meta del Consejo Asesor</p>
+      <p class="mission">Que cada atleta de Puerto Rico, en cualquier disciplina, encuentre en UProspect la guía de un experto de su deporte y más oportunidades de ser reclutado.</p>
+    </div>
+
+    <div class="label">Objetivos del Consejo</div>
+    <div class="grid">
+      <div class="card"><h3><span class="ic">1</span>Un experto por disciplina</h3><p>Un Coach Asesor en cada deporte, empezando por fútbol, voleibol, baloncesto, béisbol, softball y natación.</p></div>
+      <div class="card"><h3><span class="ic">2</span>Credibilidad técnica</h3><p>Criterios de evaluación y contenido validados por expertos de cada deporte.</p></div>
+      <div class="card"><h3><span class="ic">3</span>Más atletas en la plataforma</h3><p>Coaches que recomiendan UProspect y refieren atletas de su disciplina.</p></div>
+      <div class="card"><h3><span class="ic">4</span>Más oportunidades</h3><p>Conexiones con universidades y reclutadores, y clínicas o showcases por disciplina.</p></div>
     </div>
 
     <div class="label">La estructura del Consejo</div>
     <div class="roles">
-      <div class="role me"><b>Coach Fundador</b><small>Jeselky · Cubre una disciplina y ayuda a fundar el Consejo</small><span class="tag">Tu rol</span></div>
+      <div class="role me"><b>Coach Fundador</b><small>Jeselky · Baloncesto · Ayuda a fundar el Consejo y es miembro activo</small><span class="tag">Su rol</span></div>
       <div class="role"><b>Coach Asesor</b><small>Un coach líder por disciplina · Comisión y participación sujeta a metas</small></div>
       <div class="role"><b>Coach Asociado</b><small>Red abierta de coaches · Solo comisión</small></div>
     </div>
 
-    <div class="grid section">
-      <div class="card accent">
-        <h3><span class="ic">✓</span>Tu rol como Coach Fundador</h3>
-        <ul>
-          <li>Cubrir una disciplina como coach experto</li>
-          <li>Identificar y reclutar coaches para las disciplinas iniciales</li>
-          <li>Dar seguimiento a los Coaches Asesores</li>
-          <li>Apoyar las reuniones del Consejo y la cumbre anual</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3><span class="ic">◎</span>Disciplinas iniciales sugeridas</h3>
-        <p>Fútbol · Voleibol · Baloncesto · Béisbol · Softball · Natación</p>
-        <p style="color:var(--muted);font-size:14px;margin:0">Las otras disciplinas de la plataforma se abren cuando las primeras estén funcionando.</p>
-      </div>
+    <div class="card accent section">
+      <h3><span class="ic">✓</span>Responsabilidades del Coach Fundador</h3>
+      <ul>
+        <li>Cubrir baloncesto como coach experto: validar criterios de evaluación y asesorar los servicios de su deporte</li>
+        <li>Recomendar UProspect y referir atletas de su red</li>
+        <li>Identificar y reclutar coaches para las disciplinas iniciales</li>
+        <li>Dar seguimiento a los Coaches Asesores y apoyar las reuniones del Consejo</li>
+        <li>Participar en clínicas, showcases y eventos de su disciplina</li>
+      </ul>
     </div>
 
     <div class="label">Cómo se gana</div>
     <div class="grid-3">
-      <div class="card"><h3><span class="ic">1</span>Metas</h3><p>Metas claras y medibles para el rol, como reclutar coaches y poner el Consejo en marcha.</p></div>
-      <div class="card"><h3><span class="ic">2</span>Vesting</h3><p>La participación en la compañía se gana poco a poco al cumplir las metas.</p></div>
-      <div class="card"><h3><span class="ic">3</span>Comisión</h3><p>Comisión por los resultados que generes. Depende de cada caso.</p></div>
+      <div class="card"><h3><span class="ic">1</span>Metas</h3><p>Metas claras y medibles para el rol.</p></div>
+      <div class="card"><h3><span class="ic">2</span>Vesting</h3><p>Participación en la compañía, por tiempo o por metas.</p></div>
+      <div class="card"><h3><span class="ic">3</span>Comisión</h3><p>En algunos casos, cuando sea viable.</p></div>
     </div>
 
-    <div class="card dark section">
-      <h3>Antes de dar participación</h3>
-      <p>UProspect necesita una reestructuración legal primero. Al iniciar firmaríamos una carta de intención, y los términos finales se definen con abogado.</p>
+    <div class="card section">
+      <h3><span class="ic">→</span>Próximos pasos</h3>
+      <ul class="checks todo">
+        <li><b>Jeselky:</b> envía su propuesta</li>
+        <li><b>UProspect:</b> envía por escrito las membresías y los deportes que cubrimos</li>
+        <li>Una vez se reciba la propuesta, acordamos el contrato final para el Consejo Asesor</li>
+      </ul>
+      <p style="margin:12px 0 0;color:var(--muted);font-size:14px">Todo esto lo trabajaremos por etapas.</p>
     </div>
-
-    <div class="label">Puntos para discutir</div>
-    <ol class="q">
-      <li>¿Qué disciplina cubrirías como Coach Fundador?</li>
-      <li>¿Qué coaches de tu red podrían formar parte del Consejo?</li>
-      <li>¿Qué metas te parecen justas para ganar la participación?</li>
-    </ol>
 
     <div class="notes">
       <div class="notes-head"><h3>Notas</h3><span class="saved" data-saved="n3">Sin cambios</span></div>
-      <textarea data-note="n3" placeholder="Escribe aquí los acuerdos y comentarios..."></textarea>
+      <textarea data-note="n3" placeholder="Escribe aquí comentarios adicionales..."></textarea>
       <div class="tools"><button class="btn sm" data-dl>Descargar notas</button></div>
     </div>
 
@@ -452,7 +396,7 @@
 
 <script>
 (function(){
-  var KEY = 'uprospect-jeselky-v1-';
+  var KEY = 'uprospect-jeselky-v2-';
   var store = {
     get: function(k){ try { return localStorage.getItem(KEY + k); } catch(e){ return null; } },
     set: function(k,v){ try { localStorage.setItem(KEY + k, v); return true; } catch(e){ return false; } },
